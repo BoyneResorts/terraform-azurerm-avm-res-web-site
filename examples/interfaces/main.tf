@@ -28,6 +28,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "31017faf-868c-4285-bb56-292449e4c5a3"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -47,6 +50,9 @@ resource "azurerm_storage_account" "example" {
   location                 = azurerm_resource_group.example.location
   name                     = module.naming.storage_account.name_unique
   resource_group_name      = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "daab9262-d633-4ad6-81cf-a6a8f6f66704"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example" {
@@ -55,6 +61,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "5ace1395-3284-47b1-8eea-8dc839b86169"
+  }
 }
 
 resource "azurerm_virtual_network" "example" {
@@ -62,6 +71,9 @@ resource "azurerm_virtual_network" "example" {
   name                = module.naming.virtual_network.name_unique
   resource_group_name = azurerm_resource_group.example.name
   address_space       = ["192.168.0.0/24"]
+  tags = {
+    yor_trace = "bc65d14c-c1f0-4673-8855-284a88dadd0c"
+  }
 }
 
 resource "azurerm_subnet" "example" {
@@ -74,6 +86,9 @@ resource "azurerm_subnet" "example" {
 resource "azurerm_private_dns_zone" "example" {
   name                = local.azurerm_private_dns_zone_resource_name
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "803f04d1-721b-4248-a5bf-105ffabb0c45"
+  }
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "example" {
@@ -81,12 +96,18 @@ resource "azurerm_private_dns_zone_virtual_network_link" "example" {
   private_dns_zone_name = azurerm_private_dns_zone.example.name
   resource_group_name   = azurerm_resource_group.example.name
   virtual_network_id    = azurerm_virtual_network.example.id
+  tags = {
+    yor_trace = "d57ba0d0-5fd3-4815-a14a-953bda921003"
+  }
 }
 
 resource "azurerm_user_assigned_identity" "user" {
   location            = azurerm_resource_group.example.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "5d4b7f32-623c-4558-9ca4-c94e1dc7ae98"
+  }
 }
 
 module "avm_res_web_site" {
@@ -197,6 +218,9 @@ resource "azurerm_network_security_group" "example" {
   location            = azurerm_resource_group.example.location
   name                = module.naming.network_security_group.name_unique
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "df2aedce-1ab4-4c88-b710-79af0f2f8ee8"
+  }
 }
 
 resource "azurerm_network_security_rule" "example" {
@@ -223,6 +247,9 @@ resource "azurerm_network_interface" "example" {
     private_ip_address_allocation = "Dynamic"
     subnet_id                     = azurerm_subnet.example.id
   }
+  tags = {
+    yor_trace = "e1c499f8-961b-42a5-bf5f-ee036ffa2627"
+  }
 }
 
 resource "azurerm_windows_virtual_machine" "example" {
@@ -245,6 +272,9 @@ resource "azurerm_windows_virtual_machine" "example" {
     publisher = "MicrosoftWindowsServer"
     sku       = "2016-Datacenter"
     version   = "latest"
+  }
+  tags = {
+    yor_trace = "e98ed1ef-cfed-4690-a263-5d45a6829fb5"
   }
 }
 

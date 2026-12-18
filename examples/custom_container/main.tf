@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "8d33095a-1d4c-40b0-9ee8-4eb307f0f4ab"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example" {
@@ -29,6 +32,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "856408f7-0882-484b-b6e7-00757baac8e8"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -53,6 +59,9 @@ resource "azurerm_storage_account" "example" {
   network_rules {
     default_action = "Allow"
     bypass         = ["AzureServices"]
+  }
+  tags = {
+    yor_trace = "b60e4f37-5445-462d-87bc-a45073663e46"
   }
 }
 
