@@ -9,7 +9,9 @@ resource "azurerm_app_service_certificate" "this" {
   key_vault_secret_id = each.value.key_vault_secret_id
   password            = each.value.pfx_password
   pfx_blob            = each.value.pfx_blob
-  tags                = each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags
+  tags = merge(each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags, {
+    yor_trace = "c56bc30f-4fb5-48ac-89d4-a0d34d1599c0"
+  })
 }
 
 resource "azurerm_dns_cname_record" "this" {
@@ -20,8 +22,10 @@ resource "azurerm_dns_cname_record" "this" {
   ttl                 = each.value.ttl
   zone_name           = each.value.cname_zone_name
   record              = each.value.cname_record
-  tags                = each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags
-  target_resource_id  = each.value.cname_target_resource_id
+  tags = merge(each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags, {
+    yor_trace = "83e0dabb-8c1b-4c36-9940-75441baf49d0"
+  })
+  target_resource_id = each.value.cname_target_resource_id
 
   depends_on = [azurerm_function_app_flex_consumption.this, azurerm_windows_function_app.this, azurerm_windows_function_app_slot.this, azurerm_linux_function_app.this, azurerm_linux_function_app_slot.this]
 }
@@ -33,7 +37,9 @@ resource "azurerm_dns_txt_record" "this" {
   resource_group_name = coalesce(each.value.zone_resource_group_name, var.resource_group_name)
   ttl                 = each.value.ttl
   zone_name           = each.value.txt_zone_name
-  tags                = each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags
+  tags = merge(each.value.inherit_tags ? merge(each.value.tags, var.tags) : each.value.tags, {
+    yor_trace = "6212096e-b481-4658-a41f-d68f2c870404"
+  })
 
   dynamic "record" {
     for_each = each.value.txt_records

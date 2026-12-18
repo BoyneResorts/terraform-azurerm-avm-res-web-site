@@ -14,8 +14,10 @@ resource "azurerm_application_insights" "this" {
   local_authentication_disabled         = var.application_insights.local_authentication_disabled
   retention_in_days                     = var.application_insights.retention_in_days
   sampling_percentage                   = var.application_insights.sampling_percentage
-  tags                                  = var.application_insights.inherit_tags ? merge(var.tags, var.application_insights.tags) : var.application_insights.tags
-  workspace_id                          = var.application_insights.workspace_resource_id
+  tags = merge(var.application_insights.inherit_tags ? merge(var.tags, var.application_insights.tags) : var.application_insights.tags, {
+    yor_trace = "e84240d7-86e9-4659-891e-7f9eb88bc719"
+  })
+  workspace_id = var.application_insights.workspace_resource_id
 }
 
 resource "azurerm_application_insights" "slot" {
@@ -34,6 +36,8 @@ resource "azurerm_application_insights" "slot" {
   local_authentication_disabled         = each.value.local_authentication_disabled
   retention_in_days                     = each.value.retention_in_days
   sampling_percentage                   = each.value.sampling_percentage
-  tags                                  = each.value.inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags
-  workspace_id                          = each.value.workspace_resource_id
+  tags = merge(each.value.inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags, {
+    yor_trace = "f5999673-dfb2-4b8f-84f6-04ccf82d17fc"
+  })
+  workspace_id = each.value.workspace_resource_id
 }

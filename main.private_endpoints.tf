@@ -7,7 +7,9 @@ resource "azurerm_private_endpoint" "this" {
   resource_group_name           = each.value.resource_group_name != null ? each.value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.subnet_resource_id
   custom_network_interface_name = each.value.network_interface_name
-  tags                          = var.all_child_resources_inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags
+  tags = merge(var.all_child_resources_inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags, {
+    yor_trace = "2e37fecc-7de0-461f-a74d-57e09e41b238"
+  })
 
   private_service_connection {
     is_manual_connection           = false
@@ -43,7 +45,9 @@ resource "azurerm_private_endpoint" "this_unmanaged_dns_zone_groups" {
   resource_group_name           = each.value.resource_group_name != null ? each.value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.subnet_resource_id
   custom_network_interface_name = each.value.network_interface_name
-  tags                          = var.all_child_resources_inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags
+  tags = merge(var.all_child_resources_inherit_tags ? merge(var.tags, each.value.tags) : each.value.tags, {
+    yor_trace = "df29ad9a-513c-4f16-94d1-dd892049f833"
+  })
 
   private_service_connection {
     is_manual_connection           = false
@@ -83,7 +87,9 @@ resource "azurerm_private_endpoint" "slot" {
   resource_group_name           = each.value.pe_value.resource_group_name != null ? each.value.pe_value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.pe_value.subnet_resource_id
   custom_network_interface_name = each.value.pe_value.network_interface_name
-  tags                          = var.all_child_resources_inherit_tags ? merge(var.tags, each.value.pe_value.tags) : each.value.pe_value.tags
+  tags = merge(var.all_child_resources_inherit_tags ? merge(var.tags, each.value.pe_value.tags) : each.value.pe_value.tags, {
+    yor_trace = "1354e10e-f2ab-40a3-81cf-8b60d479acc3"
+  })
 
   private_service_connection {
     is_manual_connection           = false
@@ -119,7 +125,9 @@ resource "azurerm_private_endpoint" "slot_this_unmanaged_dns_zone_groups" {
   resource_group_name           = each.value.pe_value.resource_group_name != null ? each.value.pe_value.resource_group_name : var.resource_group_name
   subnet_id                     = each.value.pe_value.subnet_resource_id
   custom_network_interface_name = each.value.pe_value.network_interface_name
-  tags                          = var.all_child_resources_inherit_tags ? merge(var.tags, each.value.pe_value.tags) : each.value.pe_value.tags
+  tags = merge(var.all_child_resources_inherit_tags ? merge(var.tags, each.value.pe_value.tags) : each.value.pe_value.tags, {
+    yor_trace = "3527e903-cf87-4e4a-b8ef-dce8e3e10ce1"
+  })
 
   private_service_connection {
     is_manual_connection           = false

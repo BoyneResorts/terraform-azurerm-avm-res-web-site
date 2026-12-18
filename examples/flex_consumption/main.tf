@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "8ad91efb-b175-4e70-96f5-420ef5f9c684"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -38,6 +41,9 @@ resource "azurerm_user_assigned_identity" "user" {
   location            = azurerm_resource_group.example.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "cb1c2776-25c2-4b8c-9287-cc37755c7bfd"
+  }
 }
 
 resource "azurerm_storage_account" "example" {
@@ -50,6 +56,9 @@ resource "azurerm_storage_account" "example" {
   network_rules {
     default_action = "Allow"
     bypass         = ["AzureServices"]
+  }
+  tags = {
+    yor_trace = "00a97a18-79fd-48ad-bb84-fd5c80d6189c"
   }
 }
 

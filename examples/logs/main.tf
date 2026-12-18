@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "82f37086-d9e2-4afd-a2a6-06115ecc8eeb"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -40,6 +43,9 @@ resource "azurerm_application_insights" "example_staging" {
   name                = "${module.naming.application_insights.name_unique}-staging"
   resource_group_name = azurerm_resource_group.example.name
   workspace_id        = azurerm_log_analytics_workspace.example_staging.id
+  tags = {
+    yor_trace = "5d55549b-f265-429a-b09b-674466e143c0"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_production" {
@@ -48,6 +54,9 @@ resource "azurerm_log_analytics_workspace" "example_production" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "4ba97d5c-552a-44b5-ae21-a1c376fa956b"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_staging" {
@@ -56,6 +65,9 @@ resource "azurerm_log_analytics_workspace" "example_staging" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "28b79f2b-ad47-48d0-86ad-edb9e0cea139"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example_development" {
@@ -64,6 +76,9 @@ resource "azurerm_log_analytics_workspace" "example_development" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "b36773c5-df1e-4936-a4aa-09c82f5ffad6"
+  }
 }
 
 # This is the module call

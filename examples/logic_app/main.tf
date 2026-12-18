@@ -21,6 +21,9 @@ module "naming" {
 resource "azurerm_resource_group" "example" {
   location = local.azure_regions[random_integer.region_index.result]
   name     = module.naming.resource_group.name_unique
+  tags = {
+    yor_trace = "500a6e01-9d33-441c-83fe-eb0bf5d78029"
+  }
 }
 
 resource "azurerm_log_analytics_workspace" "example" {
@@ -29,6 +32,9 @@ resource "azurerm_log_analytics_workspace" "example" {
   resource_group_name = azurerm_resource_group.example.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
+  tags = {
+    yor_trace = "389d4101-5d3d-4fb4-b56c-469f6f4b4280"
+  }
 }
 
 resource "azurerm_service_plan" "example" {
@@ -53,6 +59,9 @@ resource "azurerm_storage_account" "example" {
     default_action = "Allow"
     bypass         = ["AzureServices"]
   }
+  tags = {
+    yor_trace = "1386038a-b9eb-4f51-8a1c-2ecca09b82f3"
+  }
 }
 
 resource "azurerm_virtual_network" "example" {
@@ -60,6 +69,9 @@ resource "azurerm_virtual_network" "example" {
   name                = module.naming.virtual_network.name_unique
   resource_group_name = azurerm_resource_group.example.name
   address_space       = ["192.168.0.0/24"]
+  tags = {
+    yor_trace = "4e4dc002-7ff9-474d-8eb1-7698f9adad87"
+  }
 }
 
 resource "azurerm_subnet" "example" {
@@ -72,6 +84,9 @@ resource "azurerm_subnet" "example" {
 resource "azurerm_private_dns_zone" "example" {
   name                = local.azurerm_private_dns_zone_resource_name
   resource_group_name = azurerm_resource_group.example.name
+  tags = {
+    yor_trace = "252d3772-05b7-4d5f-beac-d6c8a88f5be4"
+  }
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "example" {
@@ -79,6 +94,9 @@ resource "azurerm_private_dns_zone_virtual_network_link" "example" {
   private_dns_zone_name = azurerm_private_dns_zone.example.name
   resource_group_name   = azurerm_resource_group.example.name
   virtual_network_id    = azurerm_virtual_network.example.id
+  tags = {
+    yor_trace = "21fd2b94-afdc-4130-a326-5dd0e985bff5"
+  }
 }
 
 data "azurerm_client_config" "this" {}
